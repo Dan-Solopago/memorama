@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-surface: #fcf8ff;
+  --color-surface-dim: #dbd8e4;
+  --color-surface-bright: #fcf8ff;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f5f2fe;
+  --color-surface-container: #efecf8;
+  --color-surface-container-high: #e9e6f3;
+  --color-surface-container-highest: #e4e1ed;
+  --color-on-surface: #1b1b23;
+  --color-on-surface-variant: #464554;
+  --color-inverse-surface: #303038;
+  --color-inverse-on-surface: #f2effb;
+  --color-outline: #767586;
+  --color-outline-variant: #c7c4d7;
+  --color-surface-tint: #494bd6;
+  --color-primary: #4648d4;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #6063ee;
+  --color-on-primary-container: #fffbff;
+  --color-inverse-primary: #c0c1ff;
+  --color-secondary: #006b5f;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #62fae3;
+  --color-on-secondary-container: #007165;
+  --color-tertiary: #904900;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #b55d00;
+  --color-on-tertiary-container: #fffbff;
+  --color-tertiary-fixed: #ffdcc5;
+  --color-on-tertiary-fixed: #301400;
+  --color-on-tertiary-fixed-variant: #703700;
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+  --color-background: #fcf8ff;
+  --color-on-background: #1b1b23;
+  --color-surface-variant: #e4e1ed;
+  --color-primary-fixed: #e1e0ff;
+  --color-primary-fixed-dim: #c0c1ff;
+  --color-on-primary-fixed: #07006c;
+  --color-on-primary-fixed-variant: #2f2ebe;
+  --color-secondary-fixed: #62fae3;
+  --color-secondary-fixed-dim: #3cddc7;
+  --color-on-secondary-fixed: #00201c;
+  --color-on-secondary-fixed-variant: #005047;
+
+  /* Typography */
+  --font-quicksand: var(--font-quicksand), ui-sans-serif, system-ui;
+
+  /* Spacing */
+  --spacing-unit: 8px;
+  --spacing-container-padding: 24px;
+  --spacing-card-gap-desktop: 24px;
+  --spacing-card-gap-mobile: 12px;
+  --spacing-section-margin: 48px;
+
+  /* Radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+}
+
+:root {
+  --background: var(--color-background);
+  --foreground: var(--color-on-background);
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-on-background);
+  font-family: var(--font-quicksand);
+}
+
+/* Typography components */
+@layer components {
+  .display-lg {
+    @apply font-quicksand text-[48px] font-bold leading-[56px] tracking-[-0.02em] md:text-[32px] md:leading-[40px];
+  }
+  .headline-md {
+    @apply font-quicksand text-[24px] font-semibold leading-[32px];
+  }
+  .body-lg {
+    @apply font-quicksand text-[18px] font-medium leading-[28px];
+  }
+  .body-md {
+    @apply font-quicksand text-[16px] font-medium leading-[24px];
+  }
+  .label-caps {
+    @apply font-quicksand text-[14px] font-bold uppercase leading-[20px] tracking-[0.05em];
+  }
+}
+
+/* Material Symbols */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  display: inline-block;
+  line-height: 1;
+  text-transform: none;
+  letter-spacing: normal;
+  word-wrap: normal;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Card flip */
+.perspective-1000 {
+  perspective: 1000px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Card back pattern */
+.pattern-bg {
+  background-color: var(--color-primary);
+  background-image: radial-gradient(circle at 2px 2px, var(--color-primary-container) 1px, transparent 0);
+  background-size: 12px 12px;
+}
+
+/* Glass effect */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Victory background pattern */
+.success-bg-pattern {
+  background-image: radial-gradient(circle at 2px 2px, var(--color-primary) 1px, transparent 0);
+  background-size: 40px 40px;
+  opacity: 0.05;
+}
+
+/* Animations */
+@keyframes float {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes bounce-slow {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+@keyframes floating-card {
+  0%   { transform: translateY(0px) rotate(var(--card-rotation, 0deg)); }
+  50%  { transform: translateY(-20px) rotate(calc(var(--card-rotation, 0deg) + 5deg)); }
+  100% { transform: translateY(0px) rotate(var(--card-rotation, 0deg)); }
+}
+
+.float-anim {
+  animation: float 4s ease-in-out infinite;
+}
+
+.bounce-slow {
+  animation: bounce-slow 3s ease-in-out infinite;
+}
+
+.floating-card {
+  animation: floating-card 6s ease-in-out infinite;
+}
+
+.floating-card:nth-child(even) {
+  animation-duration: 8s;
+  animation-delay: 1s;
+}

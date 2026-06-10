@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Memorama Master - ¡Victoria!</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "background": "#fcf8ff",
+                    "tertiary-fixed-dim": "#ffb783",
+                    "inverse-on-surface": "#f2effb",
+                    "error": "#ba1a1a",
+                    "on-error": "#ffffff",
+                    "tertiary-container": "#b55d00",
+                    "secondary-fixed-dim": "#3cddc7",
+                    "on-background": "#1b1b23",
+                    "primary-fixed": "#e1e0ff",
+                    "surface-dim": "#dbd8e4",
+                    "outline": "#767586",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary": "#904900",
+                    "on-tertiary-fixed-variant": "#703700",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "surface-container-highest": "#e4e1ed",
+                    "secondary": "#006b5f",
+                    "error-container": "#ffdad6",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed": "#62fae3",
+                    "surface-variant": "#e4e1ed",
+                    "primary-container": "#6063ee",
+                    "on-primary-container": "#fffbff",
+                    "inverse-primary": "#c0c1ff",
+                    "on-secondary": "#ffffff",
+                    "surface": "#fcf8ff",
+                    "on-primary": "#ffffff",
+                    "primary": "#4648d4",
+                    "on-tertiary-container": "#fffbff",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed": "#ffdcc5",
+                    "on-tertiary-fixed": "#301400",
+                    "surface-container-high": "#e9e6f3",
+                    "surface-tint": "#494bd6",
+                    "on-secondary-fixed-variant": "#005047",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "surface-container-low": "#f5f2fe",
+                    "on-surface-variant": "#464554",
+                    "outline-variant": "#c7c4d7",
+                    "on-primary-fixed": "#07006c",
+                    "on-surface": "#1b1b23",
+                    "on-secondary-container": "#007165",
+                    "surface-bright": "#fcf8ff",
+                    "surface-container": "#efecf8",
+                    "on-secondary-fixed": "#00201c",
+                    "inverse-surface": "#303038",
+                    "secondary-container": "#62fae3"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "card-gap-desktop": "24px",
+                    "section-margin": "48px",
+                    "card-gap-mobile": "12px",
+                    "container-padding": "24px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Quicksand"],
+                    "label-caps": ["Quicksand"],
+                    "body-md": ["Quicksand"],
+                    "body-lg": ["Quicksand"],
+                    "display-lg-mobile": ["Quicksand"],
+                    "headline-md": ["Quicksand"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-caps": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "500"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .confetti-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        @keyframes bounce-slow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-bounce-slow {
+            animation: bounce-slow 3s ease-in-out infinite;
+        }
+        .success-bg-pattern {
+            background-image: radial-gradient(circle at 2px 2px, #4648d4 1px, transparent 0);
+            background-size: 40px 40px;
+            opacity: 0.05;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-50 shadow-md dark:shadow-none bg-surface dark:bg-surface-dim">
+<nav class="flex justify-between items-center w-full px-card-gap-desktop max-w-[1200px] mx-auto py-unit">
+<div class="font-headline-md text-headline-md font-extrabold text-primary dark:text-primary-fixed-dim">
+                Memorama Master
+            </div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-label-caps text-label-caps text-on-surface-variant dark:text-outline-variant hover:text-primary transition-all" href="#">How to Play</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant dark:text-outline-variant hover:text-primary transition-all" href="#">High Scores</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:scale-105 transition-transform" data-icon="settings">settings</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:scale-105 transition-transform" data-icon="help">help</button>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-caps text-label-caps hover:scale-105 active:scale-95 transition-all">
+                    Restart
+                </button>
+</div>
+</nav>
+</header>
+<!-- Main Content: Victory Screen -->
+<main class="flex-grow flex items-center justify-center relative overflow-hidden px-container-padding py-section-margin">
+<!-- Background Decorations -->
+<div class="absolute inset-0 success-bg-pattern pointer-events-none"></div>
+<canvas class="confetti-canvas" id="confetti"></canvas>
+<div class="relative z-10 w-full max-w-[600px]">
+<!-- Victory Card -->
+<div class="bg-surface-container-lowest rounded-[2rem] shadow-xl p-8 md:p-12 text-center border border-surface-variant animate-in fade-in zoom-in duration-500">
+<!-- Festive Illustration -->
+<div class="mb-8 relative inline-block">
+<div class="absolute inset-0 bg-primary opacity-10 blur-3xl rounded-full"></div>
+<img alt="Victoria" class="w-40 h-40 md:w-56 md:h-56 mx-auto animate-bounce-slow relative z-10" data-alt="A glossy golden trophy cup with intricate detailing and sparkling highlights, floating in a clean studio environment. The lighting is soft and high-key, creating a joyful and celebratory atmosphere. The background features subtle geometric shapes in indigo and teal, maintaining the modern playful aesthetic of the memory game. High-quality 3D render style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABshEaVo6pKviAAn7lh12UzHlZMvcgDsWz0OZU3IAYTx8tlyaPlQJH2wnVlH0PCGkcGf3UH9llrqxKfEugpB51bXxYLMpCoUDrLzlZAvbcxKLXjDsGi7Tunv_upFJAgn2wnjMtQcNEbANZP9RL_hciIeais8QN9q_G7SZi4qXrihZ8HJm0cR9xu02bvXaVXJLn9pRxWD39wDJM_wABHrld0w909xAvRFp8d54FB2JGH8mDAnm-tG7XcjVj5ptlG6JhIBcWDI3Hyn6b"/>
+</div>
+<!-- Headline -->
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-2">¡Felicidades!</h1>
+<p class="font-headline-md text-headline-md text-secondary mb-8">Has completado el desafío</p>
+<!-- Record Badge -->
+<div class="inline-flex items-center gap-2 bg-tertiary-container text-on-tertiary-container px-4 py-1.5 rounded-full mb-8 animate-pulse shadow-md">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="font-label-caps text-label-caps">NUEVO RÉCORD</span>
+</div>
+<!-- Stats Grid -->
+<div class="grid grid-cols-2 gap-4 mb-10">
+<div class="bg-surface-container rounded-xl p-6 border border-outline-variant/30 group hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-primary mb-2 text-[32px]" data-icon="timer">timer</span>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">TIEMPO</p>
+<p class="font-headline-md text-headline-md text-on-surface">02:14</p>
+</div>
+<div class="bg-surface-container rounded-xl p-6 border border-outline-variant/30 group hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-primary mb-2 text-[32px]" data-icon="touch_app">touch_app</span>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">MOVIMIENTOS</p>
+<p class="font-headline-md text-headline-md text-on-surface">12</p>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex flex-col md:flex-row gap-4 justify-center">
+<button class="bg-primary text-on-primary px-10 py-4 rounded-full font-headline-md text-headline-md shadow-lg hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-3">
+<span class="material-symbols-outlined" data-icon="replay">replay</span>
+                        Jugar de Nuevo
+                    </button>
+<button class="border-2 border-primary text-primary px-10 py-4 rounded-full font-headline-md text-headline-md hover:bg-primary-container/10 active:scale-95 transition-all flex items-center justify-center gap-3">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+                        Puntajes Altos
+                    </button>
+</div>
+</div>
+<!-- Share Button -->
+<div class="mt-8 text-center">
+<button class="text-on-surface-variant font-label-caps text-label-caps flex items-center gap-2 mx-auto hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">share</span>
+                    COMPARTIR RESULTADO
+                </button>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full bottom-0 border-t border-outline-variant dark:border-outline bg-surface-container-lowest dark:bg-inverse-surface">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-container-padding py-section-margin max-w-[1200px] mx-auto gap-4">
+<div class="font-headline-md text-headline-md text-primary font-bold">
+                Memorama Master
+            </div>
+<p class="font-body-md text-body-md text-secondary dark:text-secondary-fixed text-center md:text-left">
+                © 2024 Memorama Master. Stay Sharp.
+            </p>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-secondary-fixed underline" href="#">Privacy Policy</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-secondary-fixed underline" href="#">Terms of Service</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-secondary-fixed underline" href="#">Contact Support</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple confetti effect
+        const canvas = document.getElementById('confetti');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height - canvas.height;
+                this.size = Math.random() * 8 + 4;
+                this.speed = Math.random() * 3 + 2;
+                this.angle = Math.random() * 360;
+                this.color = ['#4648d4', '#006b5f', '#904900', '#62fae3'][Math.floor(Math.random() * 4)];
+            }
+            update() {
+                this.y += this.speed;
+                this.angle += 2;
+                if (this.y > canvas.height) {
+                    this.y = -20;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle * Math.PI / 180);
+                ctx.fillStyle = this.color;
+                ctx.fillRect(-this.size/2, -this.size/2, this.size, this.size);
+                ctx.restore();
+            }
+        }
+
+        function init() {
+            resize();
+            for (let i = 0; i < 100; i++) {
+                particles.push(new Particle());
+            }
+            animate();
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resize);
+        init();
+    </script>
+</body></html>
